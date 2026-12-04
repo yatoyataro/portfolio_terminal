@@ -1,17 +1,29 @@
 ---
-// Decorative "system status" strip. Hidden from assistive technology on purpose:
-// the values are flavour text, not information. Layout is handled in layout.css (no inline styles).
+import { Image } from "astro:assets";
+import portrait from "../../assets/portrait.jpg";
 ---
 
-<div class="top-bar" aria-hidden="true">
+<div class="top-bar">
   <div class="top-bar__status">
-    <span class="top-bar__label">
+    <a id="mobile-id-chip" href="#home" class="mobile-id-chip" aria-label="Jump back to Dwight Jairo C. Pingul profile">
+      <Image
+        src={portrait}
+        alt=""
+        width={48}
+        height={48}
+        format="webp"
+        quality={75}
+        loading="eager"
+      />
+      <span>DWIGHT // SUBJECT_ID</span>
+    </a>
+    <span class="top-bar__label" aria-hidden="true">
       <span class="show-md">SYSTEM_INTEGRITY_CHECK</span><span class="hide-md">SYS_CHECK</span> //
     </span>
-    <span class="top-bar__ok">PASSED</span>
+    <span class="top-bar__ok" aria-hidden="true">PASSED</span>
   </div>
 
-  <div class="top-bar__stats">
+  <div class="top-bar__stats" aria-hidden="true">
     <div class="kv kv--os">
       <span class="kv__k">OS:</span>
       <span class="kv__v">PROCESS_V1.0.4</span>
@@ -26,5 +38,5 @@
     </div>
   </div>
 
-  <span id="live-clock" class="top-bar__clock">--:--:--</span>
+  <span id="live-clock" class="top-bar__clock" aria-hidden="true">--:--:--</span>
 </div>

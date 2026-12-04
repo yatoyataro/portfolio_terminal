@@ -47,8 +47,27 @@ export function initScrollSpy(): () => void {
 
   for (const section of sections) observer.observe(section);
 
+  // Reveal the compact SUBJECT_ID avatar pill in the sticky top bar on <1280px viewports
+  // whenever the hero's portrait card scrolls out of sight.
+  const mobileIdChip = document.getElementById("mobile-id-chip");
+  const heroIdSentinel = document.querySelector<HTMLElement>(".hero-id");
+  let heroObserver: IntersectionObserver | null = null;
+  if (mobileIdChip && heroIdSentinel) {
+    heroObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const hiddenAboveTop = !entry.isIntersecting && entry.boundingClientRect.bottom <= 90;
+        mobileIdChip.classList.toggle("is-visible", hiddenAboveTop);
+      },
+      { rootMargin: "-48px 0px 0px 0px", threshold: 0 }
+    );
+    heroObserver.observe(heroIdSentinel);
+  }
+
   return () => {
     observer.disconnect();
+    heroObserver?.disconnect();
     for (const link of navLinks) {
       link.classList.remove("is-active");
       link.removeAttribute("aria-current");

@@ -40,6 +40,10 @@
      form (dead paper) and its popup, plus the hero CONTACT button that jumps
      to that form. External links (GitHub/LinkedIn/CV/download) stay: they
      carry real information on paper. */
+  .ambient-stage,
+  .mobile-id-chip,
+  .hero-eyebrow__dot,
+  .scroll-dock,
   .skip-link,
   .top-bar,
   .left-sidebar,

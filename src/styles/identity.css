@@ -62,9 +62,9 @@
   }
 }
 
-/* On desktop windows at least 1280px wide and 700px tall the card moves to the right panel
-   (RightSidebar.astro), so the hero is text-only again. On shorter windows it stays here. */
-@media (min-width: 1280px) and (min-height: 700px) {
+/* On desktop windows 1280px+ wide the card stays pinned in the right panel
+   (RightSidebar.astro across all heights), so the hero becomes text-only. */
+@media (min-width: 1280px) {
   .hero-id {
     display: none;
   }

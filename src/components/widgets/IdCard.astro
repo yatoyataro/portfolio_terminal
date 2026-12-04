@@ -39,7 +39,7 @@ import { TerminalBox } from "./TerminalBox";
       <dl class="id-card__readout">
         {
           profile.idReadout.map((line) => (
-            <div>
+            <div class={line.hideOnShortDesktop ? "id-readout-row--hide-short" : undefined}>
               <dt>{line.label}</dt>
               <dd>{line.value}</dd>
             </div>
