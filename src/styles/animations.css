@@ -14,6 +14,83 @@
   animation: popup-in 0.18s ease-out;
 }
 
+@keyframes modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.project-modal-backdrop {
+  animation: modal-backdrop-in 0.16s ease-out;
+}
+
+.project-modal {
+  animation: modal-panel-in 0.18s ease-out;
+}
+
+.action-arrow {
+  transition: transform 0.16s ease;
+}
+
+.project-preview__video {
+  transition: opacity 0.2s ease;
+}
+
+@media (hover: hover) {
+  .project-card {
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      background 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .project-preview__corner {
+    transition:
+      top 0.18s ease,
+      right 0.18s ease,
+      bottom 0.18s ease,
+      left 0.18s ease,
+      border-color 0.18s ease;
+  }
+
+  .project-preview__glyph,
+  .project-card__inspect {
+    transition:
+      color 0.16s ease,
+      border-color 0.16s ease;
+  }
+
+  .project-card:hover .project-card__inspect .action-arrow,
+  .btn-terminal:hover .action-arrow:not(.action-arrow--prev) {
+    transform: translateX(3px);
+  }
+
+  .btn-terminal:hover .action-arrow--prev {
+    transform: translateX(-3px);
+  }
+}
+
 @keyframes cursor-blink {
   0%,
   50% {
@@ -41,19 +118,32 @@
     background-color 0.3s ease;
 }
 
-/* Skill bars: fill on first scroll into view (scripts/skillReveal.ts).
-   The "hidden" state only exists when ALL of these hold, so the bars are
-   simply full otherwise:
-   - html.js-reveal: set by an inline head script, removed again if the reveal
-     script cannot run (no JavaScript / no IntersectionObserver / bfcache restore)
-   - screen media: printed pages always show full bars
-   - no-preference for reduced motion: those visitors get full bars, no motion
-   Cost: cells animate opacity/transform (compositor only); segments animate
-   colours on 10px boxes. No will-change: ~500 promoted layers would cost more. */
-@keyframes skill-cell-in {
-  from {
+/* Scroll reveals & Capability Matrix (compositor-only opacity + transform).
+   Never hides content permanently if JS or IntersectionObserver is unavailable. */
+@keyframes cap-beam-sweep {
+  0% {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateX(-100%);
+  }
+
+  20% {
+    opacity: 0.95;
+  }
+
+  80% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(280%);
+  }
+}
+
+@keyframes cap-card-in {
+  from {
+    opacity: 0.3;
+    transform: translateY(4px);
   }
 
   to {
@@ -62,87 +152,174 @@
   }
 }
 
-/* Each filled segment lights up blue like a terminal cursor block, then settles. */
-@keyframes skill-segment-fill {
-  0% {
-    border-color: var(--border-control);
-    background: var(--bg-canvas);
+@keyframes pip-scale-in {
+  from {
+    opacity: 0.35;
+    transform: scaleX(0);
   }
 
-  45% {
-    border-color: var(--link);
-    background: var(--link);
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes skeleton-type {
+  from {
+    max-width: 0;
   }
 
+  to {
+    max-width: 24ch;
+  }
+}
+
+@keyframes skeleton-pulse {
+  0%,
   100% {
-    border-color: var(--text-primary);
-    background: var(--text-primary);
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes home-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scroll-dock-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes eyebrow-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
   }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .js-reveal .skills-grid .proficiency-bar:not(.is-revealed) {
+  .hero-eyebrow__dot {
+    animation: eyebrow-dot-pulse 2.4s ease-in-out infinite;
+  }
+
+  .scroll-dock__chev {
+    animation: scroll-dock-bob 1.6s ease-in-out infinite;
+  }
+
+  .home-brief__panel {
+    animation: home-panel-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .js-reveal .scroll-reveal:not(.is-revealed) {
     opacity: 0;
+    transform: translateY(10px);
   }
 
-  .js-reveal .skills-grid .proficiency-bar:not(.is-revealed) .proficiency-segment.filled {
-    border-color: var(--border-control);
-    background: var(--bg-canvas);
+  .js-reveal .scroll-reveal {
+    transition:
+      opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+      transform 0.36s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
   }
 
-  /* --reveal-delay: row stagger, set per cell by skillReveal.ts.
-     --seg: segment position, so the bar fills left to right (40ms per segment). */
-  .js-reveal .skills-grid .proficiency-bar.is-revealed {
-    animation: skill-cell-in 0.3s ease-out var(--reveal-delay, 0ms) both;
+  .js-reveal .scroll-reveal.is-revealed {
+    opacity: 1;
+    transform: none;
   }
 
-  .js-reveal .skills-grid .proficiency-bar.is-revealed .proficiency-segment.filled {
-    animation: skill-segment-fill 0.28s ease-out
-      calc(var(--reveal-delay, 0ms) + 120ms + var(--seg, 0) * 40ms) both;
+  .cap-tab,
+  .cap-card,
+  .cap-corner,
+  .cap-card__arrow {
+    transition:
+      transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.16s ease,
+      border-color 0.16s ease,
+      color 0.16s ease,
+      background-color 0.16s ease;
   }
 
-  .proficiency-segment:nth-child(2) {
-    --seg: 1;
+  /* Brief 1-shot lock-on stagger across tabs on first view (WCAG 2.2.2 & reduced-motion safe) */
+  .cap-matrix.is-entered .cap-tab {
+    animation: cap-card-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
-  .proficiency-segment:nth-child(3) {
-    --seg: 2;
+  .cap-matrix.is-entered .cap-tab:nth-child(2) {
+    animation-delay: 40ms;
   }
 
-  .proficiency-segment:nth-child(4) {
-    --seg: 3;
+  .cap-matrix.is-entered .cap-tab:nth-child(3) {
+    animation-delay: 80ms;
   }
 
-  .proficiency-segment:nth-child(5) {
-    --seg: 4;
+  .cap-matrix.is-entered .cap-tab:nth-child(4) {
+    animation-delay: 120ms;
   }
 
-  .proficiency-segment:nth-child(6) {
-    --seg: 5;
+  .cap-matrix.is-entered .cap-tab:nth-child(5) {
+    animation-delay: 160ms;
   }
 
-  .proficiency-segment:nth-child(7) {
-    --seg: 6;
+  @media (hover: hover) {
+    .cap-tab:hover {
+      transform: translateY(-1px);
+    }
   }
 
-  .proficiency-segment:nth-child(8) {
-    --seg: 7;
+  .cap-matrix.is-entered .cap-stage.is-scanning .cap-scan-rail__beam {
+    animation: cap-beam-sweep 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
-  .proficiency-segment:nth-child(9) {
-    --seg: 8;
+  .cap-matrix.is-entered .cap-stage.is-scanning .cap-card {
+    animation: cap-card-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) var(--stagger, 0ms) both;
   }
 
-  .proficiency-segment:nth-child(10) {
-    --seg: 9;
+  .cap-matrix.is-entered .cap-stage.is-scanning .pip-meter__fill {
+    animation: pip-scale-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--stagger, 0ms) + 30ms)
+      both;
+  }
+
+  .terminal-skeleton__typed {
+    animation: skeleton-type 0.55s steps(var(--type-steps, 18), end) both;
+  }
+
+  .terminal-skeleton__bar {
+    animation: skeleton-pulse 1.2s ease-in-out infinite;
   }
 }
 
-/* Reduced motion: switch off exactly the things that move, instead of a global
-   animation-duration override. JavaScript-driven updates are paused in ticker.ts. */
+/* Reduced motion: switch off spatial movement & blinking cursors cleanly. */
 @media (prefers-reduced-motion: reduce) {
   .console-cursor,
-  .transmission-popup {
+  .transmission-popup,
+  .project-modal-backdrop,
+  .project-modal,
+  .terminal-skeleton__typed,
+  .terminal-skeleton__bar,
+  .hero-eyebrow__dot,
+  .scroll-dock__chev,
+  .home-brief__panel {
     animation: none;
   }
 
@@ -150,8 +327,23 @@
   .btn-terminal,
   .site-nav a,
   .connect-nav a,
-  .proficiency-bar,
-  .proficiency-track::after {
+  .cap-tab,
+  .cap-card,
+  .cap-corner,
+  .cap-card__arrow,
+  .project-card,
+  .project-preview__corner,
+  .project-preview__glyph,
+  .project-preview__img,
+  .project-preview__video,
+  .project-card__inspect,
+  .action-arrow {
     transition: none;
+  }
+
+  .project-card:hover,
+  .btn-terminal:hover .action-arrow,
+  .project-card:hover .project-card__inspect .action-arrow {
+    transform: none;
   }
 }

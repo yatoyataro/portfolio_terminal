@@ -4,6 +4,7 @@ import { ArchiveSection } from "../components/sections/ArchiveSection";
 import { HomeSection } from "../components/sections/HomeSection";
 import { IntelSection } from "../components/sections/IntelSection";
 import { UplinkSection } from "../components/sections/UplinkSection";
+import { HomeBriefTabs } from "../components/widgets/HomeBriefTabs";
 import IdCard from "../components/widgets/IdCard.astro";
 import { profile } from "../data/profile";
 
@@ -83,9 +84,10 @@ const uplinkProps = profile.formEndpoint
     <AppShell>
       <HomeSection slot="center">
         <IdCard />
+        <HomeBriefTabs slot="brief" client:load />
       </HomeSection>
-      <ArchiveSection slot="center" />
-      <IntelSection slot="center" />
+      <ArchiveSection slot="center" client:load />
+      <IntelSection slot="center" client:visible />
       <UplinkSection slot="center" client:visible {...uplinkProps} />
     </AppShell>
 
