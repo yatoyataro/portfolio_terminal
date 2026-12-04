@@ -1,5 +1,16 @@
 export type ProjectStatus = "ONLINE" | "SOURCE_AVAILABLE" | "IN_PROGRESS" | "ARCHIVED";
 
+export interface ProjectPreviewMedia {
+  /** Image, GIF, or muted video path (external URL or path under /public). */
+  src: string;
+  /** Accessible description of the preview visual. */
+  alt: string;
+  /** Optional explicit media kind; inferred from .mp4/.webm/.ogg extension when omitted. */
+  kind?: "image" | "video";
+  /** Optional poster image URL shown before a video frame loads. */
+  poster?: string;
+}
+
 export interface Project {
   id: string;
   name: string;
@@ -9,6 +20,14 @@ export interface Project {
   tech: string[];
   description: string;
   features: string[];
+  /** Image path (under /public or external URL) shown in the unified preview frame. */
+  previewImage?: string;
+  /** Silent video path (under /public or external URL) played on card hover and modal autoplay. */
+  previewVideo?: string;
+  /** Accessible description for previewImage. */
+  previewAlt?: string;
+  /** Unified preview slot media (image, GIF, or muted looping clip). Falls back to <PREVIEW> placeholder. */
+  previewMedia?: ProjectPreviewMedia;
   repoUrl?: string;
   liveUrl?: string;
   /**
@@ -57,6 +76,10 @@ export const projects: Project[] = [
     ],
     repoUrl: "https://github.com/yatoyataro/brainplay",
     liveUrl: "https://prb005-brainplay.pages.dev",
+    previewImage: "previews/brainplay.webp",
+    previewVideo: "previews/brainplay.mp4",
+    previewAlt:
+      "BrainPlay live sync multiplayer room displaying a Korean-English context flashcard, romanization, timer bar, and Durable Objects player leaderboard.",
     status: "ONLINE",
   },
   {
@@ -89,6 +112,10 @@ export const projects: Project[] = [
     ],
     repoUrl: "https://github.com/yatoyataro/cashback-detective-v1",
     liveUrl: "https://cashback-detective-v1.vercel.app",
+    previewImage: "previews/cashback-detective-v1.webp",
+    previewVideo: "previews/cashback-detective-v1.mp4",
+    previewAlt:
+      "Cashback Detective v1 investigation console with transaction audit ledger, flagged dispute case TX-1002, AI policy reasoning chat, and Express 5 / Neon verification badges.",
     status: "ONLINE",
   },
   {
@@ -118,6 +145,10 @@ export const projects: Project[] = [
       "Actionable treatment recommendations, prevention guides, and source credibility verifications.",
     ],
     repoUrl: "https://github.com/knneff/Calamansee",
+    previewImage: "previews/calamansee.webp",
+    previewVideo: "previews/calamansee.mp4",
+    previewAlt:
+      "Calamansee Android CameraX scanner framing a calamansi leaf inside corner threshold brackets with a YOLOv11 Citrus Canker detection box and offline TensorFlow Lite diagnostics.",
     status: "SOURCE_AVAILABLE",
   },
   {
@@ -137,6 +168,10 @@ export const projects: Project[] = [
       "Automated Certificate of Registration (COR) validation workflows.",
     ],
     repoUrl: "https://github.com/yatoyataro/My-Honorian-Buddy",
+    previewImage: "previews/my-honorian-buddy.webp",
+    previewVideo: "previews/my-honorian-buddy.mp4",
+    previewAlt:
+      "My Honorian Buddy peer tutoring dashboard displaying Python AI tutor-student compatibility cards, scheduled session workspace, milestone progress bars, and COR verification status.",
     status: "SOURCE_AVAILABLE",
   },
   {
@@ -160,6 +195,10 @@ export const projects: Project[] = [
     downloadUrl:
       "https://raw.githubusercontent.com/yatoyataro/universal_image_converter/main/dist/Universal_image_converter.exe",
     downloadLabel: "DOWNLOAD_EXE",
+    previewImage: "previews/universal-image-converter.webp",
+    previewVideo: "previews/universal-image-converter.mp4",
+    previewAlt:
+      "Universal Image Converter dark-mode CustomTkinter window showing target format controls, quality and EXIF toggles, and concurrent ThreadPoolExecutor batch conversion progress.",
     status: "SOURCE_AVAILABLE",
   },
   {
@@ -186,6 +225,10 @@ export const projects: Project[] = [
       "Automated repository state validation scripts and evidence ledgers.",
     ],
     repoUrl: "https://github.com/yatoyataro/Researchlify",
+    previewImage: "previews/researchlify.webp",
+    previewVideo: "previews/researchlify.mp4",
+    previewAlt:
+      "Researchlify architecture view showing the Graphify repository knowledge graph alongside the sequential 13-agent discovery, QA gate, and cross-IDE handoff pipeline.",
     status: "SOURCE_AVAILABLE",
   },
   {
@@ -206,6 +249,10 @@ export const projects: Project[] = [
     ],
     repoUrl: "https://github.com/yatoyataro/LarahBigDeck",
     liveUrl: "https://larah-big-deck.vercel.app",
+    previewImage: "previews/larahbigdeck.webp",
+    previewVideo: "previews/larahbigdeck.mp4",
+    previewAlt:
+      "LarahBigDeck flashcard study interface featuring an interactive flip card, session mastery tracker, public and private deck library, and Supabase RLS sync badge.",
     status: "ONLINE",
   },
 ];
