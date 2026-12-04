@@ -5,6 +5,12 @@ import RightSidebar from "./RightSidebar.astro";
 import TopTelemetryBar from "./TopTelemetryBar.astro";
 ---
 
+<div class="ambient-stage" aria-hidden="true">
+  <div id="ambient-cursor-orb" class="ambient-orb ambient-orb--cursor"></div>
+  <canvas id="ambient-starfield"></canvas>
+  <div id="ambient-grain" class="ambient-grain"></div>
+</div>
+
 <div class="app-shell">
   <TopTelemetryBar />
   <LeftSidebar />
