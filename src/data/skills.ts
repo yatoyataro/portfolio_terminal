@@ -87,9 +87,9 @@ export const capabilities: Capability[] = [
     name: "PostgreSQL / Neon",
     tier: 4,
     tierLabel: "PRIMARY",
-    proofShort: "02_CASHBACK · 07_LARAH",
+    proofShort: "02_CASHBACK · 07_CACHEDECK",
     evidence:
-      "Operated serverless Neon PostgreSQL in production fintech dispute workflows alongside RLS-secured Supabase tables.",
+      "Operated serverless Neon PostgreSQL across fintech dispute workflows and CacheDeck's SM-2 study analytics, triggers, and atomic upserts.",
     archiveHref: "#archive",
   },
   {
@@ -111,21 +111,21 @@ export const capabilities: Capability[] = [
     name: "REST APIs & Zod",
     tier: 3,
     tierLabel: "DEPLOYED",
-    proofShort: "02_CASHBACK_V1",
+    proofShort: "02_CASHBACK · 07_CACHEDECK",
     evidence:
-      "Enforced runtime Zod schema validation, rate limiting, and standardized error payloads across API trust boundaries.",
+      "Enforced runtime Zod schema validation, per-IP rate limiting, and standardized error payloads across Express 5 and Hono API trust boundaries.",
     archiveHref: "#archive",
   },
   {
-    id: "supabase",
+    id: "hono",
     domain: "backend",
     core: false,
-    name: "Supabase (RLS)",
+    name: "Hono / Neon Auth / S3",
     tier: 3,
     tierLabel: "DEPLOYED",
-    proofShort: "07_LARAHBIGDECK",
+    proofShort: "07_CACHEDECK",
     evidence:
-      "Implemented idempotent SQL migrations and PostgreSQL Row-Level Security policies for public/private flashcard deck sharing.",
+      "Built CacheDeck's unified Hono serverless API with jose JWKS JWT auth, S3-compatible Neon Object Storage, and magic-byte upload validation.",
     archiveHref: "#archive",
   },
 
@@ -139,7 +139,7 @@ export const capabilities: Capability[] = [
     tierLabel: "PRIMARY",
     proofShort: "01 · 02 · 07 SYSTEMS",
     evidence:
-      "Built end-to-end across BrainPlay, Cashback Detective v1, and LarahBigDeck covering edge Workers, Express APIs, and React/Vue UIs.",
+      "Built end-to-end across BrainPlay, Cashback Detective v1, and CacheDeck covering edge Workers, Hono/Express APIs, and React/Vue UIs.",
     archiveHref: "#archive",
   },
   {
@@ -197,9 +197,9 @@ export const capabilities: Capability[] = [
     name: "React",
     tier: 3,
     tierLabel: "DEPLOYED",
-    proofShort: "07_LARAH · PORTFOLIO",
+    proofShort: "07_CACHEDECK · PORTFOLIO",
     evidence:
-      "Built LarahBigDeck's interactive flashcard engine (React 19) and this portfolio's staged focus modal and matrix.",
+      "Built CacheDeck's 3D flashcard & TanStack Query study studio and this portfolio's staged focus modal and capability matrix.",
     archiveHref: "#archive",
   },
   {
@@ -221,7 +221,7 @@ export const capabilities: Capability[] = [
     name: "Tailwind & shadcn/ui",
     tier: 3,
     tierLabel: "DEPLOYED",
-    proofShort: "04_HONORIAN · 07_LARAH",
+    proofShort: "04_HONORIAN · 07_CACHEDECK",
     evidence:
       "Built responsive accessible interfaces with utility design tokens and composable headless UI primitives.",
     archiveHref: "#archive",
@@ -321,9 +321,9 @@ export const capabilities: Capability[] = [
     name: "Vitest & Supertest",
     tier: 3,
     tierLabel: "DEPLOYED",
-    proofShort: "01_BRAINPLAY · 02_CASHBACK",
+    proofShort: "01 · 02 · 07 SYSTEMS",
     evidence:
-      "Automated unit, Cloudflare Worker binding, and Supertest HTTP API contract test coverage across backend systems.",
+      "Automated unit, Cloudflare Worker binding, Supertest HTTP API contract, and CacheDeck SM-2/AI pipeline test coverage.",
     archiveHref: "#archive",
   },
   {
@@ -356,7 +356,7 @@ export const capabilities: Capability[] = [
     name: "Vite & Build Pipelines",
     tier: 3,
     tierLabel: "DEPLOYED",
-    proofShort: "01_BRAINPLAY · 07_LARAH",
+    proofShort: "01_BRAINPLAY · 07_CACHEDECK",
     evidence:
       "Build-time romanization asset pipelines and bundle optimization for React and Preact SPAs.",
     archiveHref: "#archive",

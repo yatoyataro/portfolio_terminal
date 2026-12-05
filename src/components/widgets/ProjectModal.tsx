@@ -273,6 +273,19 @@ export function ProjectModal({ projects, activeIndex, onClose, onSelectIndex }: 
             </ul>
           </div>
 
+          {project.engineeringSolutions && project.engineeringSolutions.length > 0 && (
+            <div className="project-modal__section">
+              <h3 className="project-modal__subhead caps">
+                ENGINEERING_SOLUTIONS [{project.engineeringSolutions.length}]
+              </h3>
+              <ul className="timeline-bullets">
+                {project.engineeringSolutions.map((solution) => (
+                  <li key={solution}>{solution}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="project-modal__section">
             <h3 className="project-modal__subhead caps">TECH_STACK [{project.tech.length}]</h3>
             <ul className="project-tech" aria-label={`Technologies used in ${project.name}`}>

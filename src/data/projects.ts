@@ -20,6 +20,8 @@ export interface Project {
   tech: string[];
   description: string;
   features: string[];
+  /** Concrete engineering problems encountered and solved in this project. */
+  engineeringSolutions?: string[];
   /** Image path (under /public or external URL) shown in the unified preview frame. */
   previewImage?: string;
   /** Silent video path (under /public or external URL) played on card hover and modal autoplay. */
@@ -232,27 +234,46 @@ export const projects: Project[] = [
     status: "SOURCE_AVAILABLE",
   },
   {
-    id: "larahbigdeck",
-    name: "LarahBigDeck",
-    year: "2025",
-    type: "Flashcard learning application",
-    role: "Full stack engineer",
-    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui", "Supabase", "PostgreSQL"],
-    description:
-      "Modern flashcard-based study application with cloud synchronization, custom deck authoring, public deck sharing, and study sessions.",
-    features: [
-      "Interactive flashcard deck authoring and study review engine.",
-      "Public deck sharing with idempotent PostgreSQL Row-Level Security (RLS) policies.",
-      "Supabase PostgreSQL integration and schema migration scripts.",
-      "Responsive UI built with React 19, Tailwind CSS, and shadcn/ui primitives.",
-      "Client-side study state and performance optimization via Vite.",
+    id: "cachedeck",
+    name: "CacheDeck",
+    year: "2026",
+    type: "AI flashcard & spaced repetition studio",
+    role: "Full stack & AI systems engineer",
+    tech: [
+      "TypeScript",
+      "React",
+      "Hono",
+      "Neon",
+      "NVIDIA NIM",
+      "PostgreSQL",
+      "TanStack Query",
+      "Tailwind CSS",
+      "Zod",
+      "Satori / Resvg",
+      "Vitest",
     ],
-    repoUrl: "https://github.com/yatoyataro/LarahBigDeck",
-    liveUrl: "https://larah-big-deck.vercel.app",
-    previewImage: "previews/larahbigdeck.webp",
-    previewVideo: "previews/larahbigdeck.mp4",
+    description:
+      "AI-assisted flashcard and SM-2 spaced repetition studio built on a unified Hono serverless API, Neon (Postgres, Auth, Object Storage), and NVIDIA NIM.",
+    features: [
+      "Multi-format AI deck generation from PDF, DOCX, TXT, Markdown (up to 20 MB), or pasted notes via NVIDIA NIM (Fast/Balanced/Deep presets + Auto card count).",
+      "Pure SM-2 spaced repetition engine with ease-factor scheduling, streaks, due-card tracking, and auto-flagging below 50% accuracy after 3+ attempts.",
+      "Unified Hono serverless API on Vercel backed by Neon Serverless Postgres (idempotent migrations & triggers), Neon Auth, and S3-compatible Neon Object Storage.",
+      "Read-only public deck sharing (/shared/:token), deck duplication, JSON/CSV export, JSON/CSV/Anki TSV import, and automated stale-upload storage cleanup.",
+      "Two-tier client caching (TanStack Query v5 + TTL-bounded sessionStorage), Zod request validation, per-IP AI rate limiting, and 20 Vitest unit tests.",
+    ],
+    engineeringSolutions: [
+      "Eliminated Vercel 60s 504 timeouts on 50-card AI decks via paragraph-aware parallel chunking (Promise.allSettled, ~13 cards/chunk), a shared 48s deadline budget, model fallback chains that skip 550B Ultra when <22s remains, and partial-success retention.",
+      "Built fault-tolerant LLM JSON parsing: strict JSON schema + disabled thinking traces on Nemotron models, trailing-comma/control-char repair, a brace-depth card salvager so one malformed item never drops a batch, and crypto.randomInt server-side MCQ option shuffling.",
+      "Fixed serverless PDF crashes and upload trust boundaries by migrating from pdf-parse to dynamically imported unpdf with explicit Node ESM .js specifiers, adding de-hyphenation and repeated header/footer stripping, and validating file magic bytes (%PDF-, ZIP PK header, NUL rejection) with S3/DB rollback on failure.",
+      "Cut serverless auth and review-write latency using dual-path verification (local jose JWKS JWT checks + SHA-256-keyed 60s Neon Auth session cache) and single-RTT access checks paired with parallel atomic ON CONFLICT upserts that eliminated duplicate-key race conditions.",
+      "Solved SPA social-crawler link previews without SSR via user-agent-targeted Vercel rewrites on /shared/:token to a Hono meta endpoint and on-demand 1200x630 Satori + @resvg/resvg-wasm PNG cards with bundled WOFF fonts and CDN stale-while-revalidate caching.",
+    ],
+    repoUrl: "https://github.com/yatoyataro/CacheDeck",
+    liveUrl: "https://cachedeck.vercel.app",
+    previewImage: "previews/cachedeck.webp",
+    previewVideo: "previews/cachedeck.mp4",
     previewAlt:
-      "LarahBigDeck flashcard study interface featuring an interactive flip card, session mastery tracker, public and private deck library, and Supabase RLS sync badge.",
+      "CacheDeck smart study studio preview showing AI flashcard generation from PDF, DOCX, or notes via NVIDIA NIM, 3D active recall flip cards, and SM-2 spaced repetition.",
     status: "ONLINE",
   },
 ];
