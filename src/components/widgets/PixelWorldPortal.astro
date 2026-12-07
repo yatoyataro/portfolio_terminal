@@ -1,7 +1,17 @@
+---
+interface Props {
+  variant?: "sidebar" | "fab";
+}
+
+const { variant = "sidebar" } = Astro.props;
+const isFab = variant === "fab";
+---
+
 <button
   type="button"
-  id="pixelworld-trigger"
-  class="pixel-portal"
+  id={isFab ? "pixelworld-trigger-mobile" : "pixelworld-trigger"}
+  data-pixelworld-trigger
+  class={isFab ? "pixel-portal pixel-portal--fab" : "pixel-portal"}
   aria-haspopup="dialog"
   aria-controls="pixelworld-dialog"
 >
@@ -13,52 +23,105 @@
   <span class="pixel-portal__corner pixel-portal__corner--bl" aria-hidden="true"></span>
   <span class="pixel-portal__corner pixel-portal__corner--br" aria-hidden="true"></span>
 
-  <span class="pixel-portal__meta" aria-hidden="true">
-    <span class="pixel-portal__led"></span>
-    <span class="pixel-portal__badge">ALT_REALM // 8-BIT</span>
-    <span class="pixel-portal__ext">↗</span>
-  </span>
+  {
+    isFab ? (
+      <>
+        <span class="pixel-portal__led pixel-portal__led--corner" aria-hidden="true" />
+        <span class="pixel-portal__fab-inner">
+          <svg
+            class="pixel-portal__sprite"
+            width="24"
+            height="24"
+            viewBox="0 0 16 16"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <g class="pixel-portal__frame">
+              <rect x="4" y="1" width="8" height="1" fill="#38bdf8" />
+              <rect x="3" y="2" width="1" height="1" fill="#38bdf8" />
+              <rect x="12" y="2" width="1" height="1" fill="#38bdf8" />
+              <rect x="2" y="3" width="1" height="10" fill="#60a5fa" />
+              <rect x="13" y="3" width="1" height="10" fill="#60a5fa" />
+              <rect x="3" y="13" width="1" height="1" fill="#38bdf8" />
+              <rect x="12" y="13" width="1" height="1" fill="#38bdf8" />
+              <rect x="4" y="14" width="8" height="1" fill="#38bdf8" />
+              <rect x="4" y="3" width="8" height="10" fill="#0f172a" />
+            </g>
+            <g class="pixel-portal__core">
+              <rect x="7" y="5" width="2" height="6" fill="#fbbf24" />
+              <rect x="5" y="7" width="6" height="2" fill="#fbbf24" />
+              <rect x="7" y="7" width="2" height="2" fill="#fef08a" />
+            </g>
+            <g class="pixel-portal__sparks">
+              <rect x="4" y="4" width="1" height="1" fill="#34d399" />
+              <rect x="11" y="4" width="1" height="1" fill="#93c5fd" />
+              <rect x="4" y="11" width="1" height="1" fill="#93c5fd" />
+              <rect x="11" y="11" width="1" height="1" fill="#34d399" />
+            </g>
+          </svg>
+          <span class="pixel-portal__fab-tag" aria-hidden="true">
+            8-BIT
+          </span>
+          <span class="pixel-portal__fab-label" aria-hidden="true">
+            <span class="pixel-portal__title">PIXELWORLD</span>
+            <span class="pixel-portal__ext">↗</span>
+          </span>
+        </span>
+        <span class="sr-only">
+          PixelWorld — opens redirect confirmation warning for interactive portfolio in a new tab
+        </span>
+      </>
+    ) : (
+      <>
+        <span class="pixel-portal__meta" aria-hidden="true">
+          <span class="pixel-portal__led" />
+          <span class="pixel-portal__badge">ALT_REALM // 8-BIT</span>
+          <span class="pixel-portal__ext">↗</span>
+        </span>
 
-  <span class="pixel-portal__main">
-    <svg
-      class="pixel-portal__sprite"
-      width="28"
-      height="28"
-      viewBox="0 0 16 16"
-      shape-rendering="crispEdges"
-      aria-hidden="true"
-    >
-      <g class="pixel-portal__frame">
-        <rect x="4" y="1" width="8" height="1" fill="#38bdf8" />
-        <rect x="3" y="2" width="1" height="1" fill="#38bdf8" />
-        <rect x="12" y="2" width="1" height="1" fill="#38bdf8" />
-        <rect x="2" y="3" width="1" height="10" fill="#60a5fa" />
-        <rect x="13" y="3" width="1" height="10" fill="#60a5fa" />
-        <rect x="3" y="13" width="1" height="1" fill="#38bdf8" />
-        <rect x="12" y="13" width="1" height="1" fill="#38bdf8" />
-        <rect x="4" y="14" width="8" height="1" fill="#38bdf8" />
-        <rect x="4" y="3" width="8" height="10" fill="#0f172a" />
-      </g>
-      <g class="pixel-portal__core">
-        <rect x="7" y="5" width="2" height="6" fill="#fbbf24" />
-        <rect x="5" y="7" width="6" height="2" fill="#fbbf24" />
-        <rect x="7" y="7" width="2" height="2" fill="#fef08a" />
-      </g>
-      <g class="pixel-portal__sparks">
-        <rect x="4" y="4" width="1" height="1" fill="#34d399" />
-        <rect x="11" y="4" width="1" height="1" fill="#93c5fd" />
-        <rect x="4" y="11" width="1" height="1" fill="#93c5fd" />
-        <rect x="11" y="11" width="1" height="1" fill="#34d399" />
-      </g>
-    </svg>
+        <span class="pixel-portal__main">
+          <svg
+            class="pixel-portal__sprite"
+            width="28"
+            height="28"
+            viewBox="0 0 16 16"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <g class="pixel-portal__frame">
+              <rect x="4" y="1" width="8" height="1" fill="#38bdf8" />
+              <rect x="3" y="2" width="1" height="1" fill="#38bdf8" />
+              <rect x="12" y="2" width="1" height="1" fill="#38bdf8" />
+              <rect x="2" y="3" width="1" height="10" fill="#60a5fa" />
+              <rect x="13" y="3" width="1" height="10" fill="#60a5fa" />
+              <rect x="3" y="13" width="1" height="1" fill="#38bdf8" />
+              <rect x="12" y="13" width="1" height="1" fill="#38bdf8" />
+              <rect x="4" y="14" width="8" height="1" fill="#38bdf8" />
+              <rect x="4" y="3" width="8" height="10" fill="#0f172a" />
+            </g>
+            <g class="pixel-portal__core">
+              <rect x="7" y="5" width="2" height="6" fill="#fbbf24" />
+              <rect x="5" y="7" width="6" height="2" fill="#fbbf24" />
+              <rect x="7" y="7" width="2" height="2" fill="#fef08a" />
+            </g>
+            <g class="pixel-portal__sparks">
+              <rect x="4" y="4" width="1" height="1" fill="#34d399" />
+              <rect x="11" y="4" width="1" height="1" fill="#93c5fd" />
+              <rect x="4" y="11" width="1" height="1" fill="#93c5fd" />
+              <rect x="11" y="11" width="1" height="1" fill="#34d399" />
+            </g>
+          </svg>
 
-    <span class="pixel-portal__copy">
-      <span class="pixel-portal__title">PIXELWORLD</span>
-      <span class="pixel-portal__sub">&gt; PLAY_PORTFOLIO</span>
-    </span>
-  </span>
+          <span class="pixel-portal__copy">
+            <span class="pixel-portal__title">PIXELWORLD</span>
+            <span class="pixel-portal__sub">&gt; PLAY_PORTFOLIO</span>
+          </span>
+        </span>
 
-  <span class="sr-only">
-    — opens redirect confirmation warning for PixelWorld interactive portfolio in a new tab
-  </span>
+        <span class="sr-only">
+          — opens redirect confirmation warning for PixelWorld interactive portfolio in a new tab
+        </span>
+      </>
+    )
+  }
 </button>

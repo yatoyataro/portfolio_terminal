@@ -43,21 +43,23 @@ async function closeTopLayer(dialog: HTMLDialogElement): Promise<void> {
 }
 
 export function initPixelWorldPortal(): void {
-  const trigger = document.getElementById("pixelworld-trigger");
+  const triggers = document.querySelectorAll<HTMLButtonElement>("[data-pixelworld-trigger]");
   const dialog = document.getElementById("pixelworld-dialog");
-  if (!(trigger instanceof HTMLButtonElement) || !(dialog instanceof HTMLDialogElement)) {
+  if (triggers.length === 0 || !(dialog instanceof HTMLDialogElement)) {
     return;
   }
 
   let launched = false;
 
-  trigger.addEventListener("click", () => {
-    if (dialog.open) return;
-    launched = false;
-    dialog.removeAttribute("data-closing");
-    dialog.showModal();
-    consoleStore.append("> WARP_REQUEST // TARGET: PIXELWORLD [EXTERNAL]", "warn");
-  });
+  for (const trigger of triggers) {
+    trigger.addEventListener("click", () => {
+      if (dialog.open) return;
+      launched = false;
+      dialog.removeAttribute("data-closing");
+      dialog.showModal();
+      consoleStore.append("> WARP_REQUEST // TARGET: PIXELWORLD [EXTERNAL]", "warn");
+    });
+  }
 
   const closeBtn = dialog.querySelector("[data-dialog-close]");
   closeBtn?.addEventListener("click", () => {
