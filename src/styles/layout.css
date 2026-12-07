@@ -45,7 +45,7 @@
 
 /* On phones and tablets the sidebar is only the compact section nav */
 .left-sidebar .connect-nav,
-.left-sidebar .disk-usage {
+.left-sidebar .left-sidebar__dock {
   display: none;
 }
 
@@ -158,8 +158,12 @@
     display: block;
   }
 
-  .left-sidebar .disk-usage {
-    display: block;
+  .left-sidebar .left-sidebar__dock {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
   }
 
   .center-stage {

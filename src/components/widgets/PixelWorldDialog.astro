@@ -1,0 +1,101 @@
+---
+const pixelWorldUrl = "https://yatoyataro.github.io/PixelWorld/";
+---
+
+<dialog
+  id="pixelworld-dialog"
+  class="pixel-dialog"
+  aria-labelledby="pixelworld-dialog-title"
+  aria-describedby="pixelworld-dialog-desc"
+  {...({ closedby: "any" } as Record<string, string>)}
+>
+  <header class="pixel-dialog__header">
+    <div class="pixel-dialog__header-meta caps">
+      <span class="pixel-dialog__warn-dot" aria-hidden="true"></span>
+      <span class="pixel-dialog__stage-id">EXTERNAL_WARP // REDIRECT_WARNING</span>
+    </div>
+
+    <button
+      type="button"
+      class="btn-terminal btn-terminal--compact pixel-dialog__close"
+      data-dialog-close
+      aria-label="Close redirect warning"
+    >
+      <span aria-hidden="true">[ ESC / CLOSE ]</span>
+    </button>
+  </header>
+
+  <div class="pixel-dialog__body">
+    <h1 id="pixelworld-dialog-title" class="pixel-dialog__title">
+      <svg
+        class="pixel-dialog__icon"
+        width="24"
+        height="24"
+        viewBox="0 0 16 16"
+        shape-rendering="crispEdges"
+        aria-hidden="true"
+      >
+        <rect x="4" y="1" width="8" height="1" fill="#38bdf8" />
+        <rect x="3" y="2" width="1" height="1" fill="#38bdf8" />
+        <rect x="12" y="2" width="1" height="1" fill="#38bdf8" />
+        <rect x="2" y="3" width="1" height="10" fill="#60a5fa" />
+        <rect x="13" y="3" width="1" height="10" fill="#60a5fa" />
+        <rect x="3" y="13" width="1" height="1" fill="#38bdf8" />
+        <rect x="12" y="13" width="1" height="1" fill="#38bdf8" />
+        <rect x="4" y="14" width="8" height="1" fill="#38bdf8" />
+        <rect x="4" y="3" width="8" height="10" fill="#0f172a" />
+        <rect x="7" y="5" width="2" height="6" fill="#fbbf24" />
+        <rect x="5" y="7" width="6" height="2" fill="#fbbf24" />
+        <rect x="7" y="7" width="2" height="2" fill="#fef08a" />
+      </svg>
+      <span>ENTERING PIXELWORLD</span>
+    </h1>
+
+    <p id="pixelworld-dialog-desc" class="pixel-dialog__warning prose">
+      You are about to be redirected to an external page:
+      <strong>PixelWorld — Dwight Jairo C. Pingul's interactive portfolio</strong>.
+      Confirming will open a <strong>new browser tab</strong> and keep this terminal session open here.
+    </p>
+
+    <dl class="pixel-dialog__telemetry">
+      <div class="pixel-dialog__row">
+        <dt>DESTINATION</dt>
+        <dd class="pixel-dialog__url">{pixelWorldUrl}</dd>
+      </div>
+      <div class="pixel-dialog__row">
+        <dt>BEHAVIOR</dt>
+        <dd>REDIRECT // OPENS NEW TAB</dd>
+      </div>
+      <div class="pixel-dialog__row">
+        <dt>THIS_TAB</dt>
+        <dd>TERMINAL SESSION PRESERVED</dd>
+      </div>
+    </dl>
+  </div>
+
+  <footer class="pixel-dialog__footer">
+    <form method="dialog" class="pixel-dialog__actions">
+      <button type="submit" value="cancel" class="btn-terminal btn-terminal--compact" autofocus>
+        [ STAY_HERE ]
+      </button>
+      <a
+        href={pixelWorldUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-terminal primary btn-terminal--compact pixel-dialog__confirm"
+        data-dialog-launch
+      >
+        <span aria-hidden="true">
+          [ <span class="action-arrow">&gt;</span> OPEN_NEW_TAB ↗ ]
+        </span>
+        <span class="sr-only">Continue to PixelWorld interactive portfolio (opens in a new tab)</span>
+      </a>
+    </form>
+  </footer>
+</dialog>
+
+<script>
+  import { initPixelWorldPortal } from "../../scripts/pixelWorldPortal";
+
+  initPixelWorldPortal();
+</script>

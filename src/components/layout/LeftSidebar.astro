@@ -1,6 +1,7 @@
 ---
 import { sidebarLinks } from "@data/links";
 import DiskUsageMeter from "../widgets/DiskUsageMeter.astro";
+import PixelWorldPortal from "../widgets/PixelWorldPortal.astro";
 
 const sections = [
   { id: "home", label: "HOME" },
@@ -46,5 +47,8 @@ const sections = [
     </div>
   </nav>
 
-  <DiskUsageMeter />
+  <div class="left-sidebar__dock">
+    <PixelWorldPortal />
+    <DiskUsageMeter />
+  </div>
 </div>

@@ -387,7 +387,7 @@
    Sidebar widgets
    ========================================================================== */
 .disk-usage {
-  margin-top: auto;
+  margin-top: 0;
 }
 
 .disk-usage-label {
@@ -2148,4 +2148,346 @@ html.archive-modal-open {
   .project-description:not(.project-description--clamped) {
     font-size: 0.9375rem;
   }
+}
+
+/* ==========================================================================
+   PixelWorld Portal Button & Native <dialog> Redirect Warning
+   ========================================================================== */
+.pixel-portal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: 100%;
+  padding: 0.625rem 0.6875rem;
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(11, 18, 32, 0.88) 0%, rgba(7, 11, 20, 0.96) 100%);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(226, 232, 240, 0.1),
+    0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.pixel-portal:hover,
+.pixel-portal:focus-visible {
+  border-color: var(--link);
+  box-shadow:
+    inset 0 0 16px rgba(56, 189, 248, 0.16),
+    0 0 18px rgba(37, 99, 235, 0.28);
+}
+
+.pixel-portal:active {
+  transform: translateY(1px);
+}
+
+.pixel-portal__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(96, 165, 250, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.06) 1px, transparent 1px);
+  background-size: 8px 8px;
+  pointer-events: none;
+}
+
+.pixel-portal__scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -35%;
+  width: 32%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(96, 165, 250, 0.18) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+}
+
+.pixel-portal__corner {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: rgba(96, 165, 250, 0.65);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pixel-portal__corner--tl {
+  top: 3px;
+  left: 3px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.pixel-portal__corner--tr {
+  top: 3px;
+  right: 3px;
+  border-width: 1.5px 1.5px 0 0;
+}
+
+.pixel-portal__corner--bl {
+  bottom: 3px;
+  left: 3px;
+  border-width: 0 0 1.5px 1.5px;
+}
+
+.pixel-portal__corner--br {
+  right: 3px;
+  bottom: 3px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.pixel-portal:hover .pixel-portal__corner,
+.pixel-portal:focus-visible .pixel-portal__corner {
+  border-color: #38bdf8;
+}
+
+.pixel-portal:hover .pixel-portal__corner--tl,
+.pixel-portal:focus-visible .pixel-portal__corner--tl {
+  top: 2px;
+  left: 2px;
+}
+
+.pixel-portal:hover .pixel-portal__corner--tr,
+.pixel-portal:focus-visible .pixel-portal__corner--tr {
+  top: 2px;
+  right: 2px;
+}
+
+.pixel-portal:hover .pixel-portal__corner--bl,
+.pixel-portal:focus-visible .pixel-portal__corner--bl {
+  bottom: 2px;
+  left: 2px;
+}
+
+.pixel-portal:hover .pixel-portal__corner--br,
+.pixel-portal:focus-visible .pixel-portal__corner--br {
+  right: 2px;
+  bottom: 2px;
+}
+
+.pixel-portal__meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.pixel-portal__led {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
+}
+
+.pixel-portal__badge {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pixel-portal__ext {
+  margin-left: auto;
+  color: var(--link);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.pixel-portal__main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5625rem;
+}
+
+.pixel-portal__sprite {
+  flex: none;
+  display: block;
+}
+
+.pixel-portal__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+  min-width: 0;
+}
+
+.pixel-portal__title {
+  color: #f8fafc;
+  font-family: var(--font-display);
+  font-size: 0.625rem;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+}
+
+.pixel-portal__sub {
+  color: var(--link);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+/* Native top-layer redirect warning <dialog> */
+.pixel-dialog {
+  width: min(30rem, calc(100% - 1.5rem));
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(251, 191, 36, 0.48);
+  border-radius: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(7, 10, 16, 0.98) 100%);
+  color: var(--text-primary);
+  box-shadow:
+    inset 0 1px 0 rgba(251, 191, 36, 0.2),
+    0 24px 64px rgba(0, 0, 0, 0.82);
+  overflow: hidden;
+}
+
+.pixel-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.pixel-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.pixel-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(3, 5, 8, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.pixel-dialog__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.94);
+}
+
+.pixel-dialog__header-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  font-size: 0.75rem;
+}
+
+.pixel-dialog__warn-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--warning);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.75);
+}
+
+.pixel-dialog__stage-id {
+  color: var(--warning);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pixel-dialog__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 1.125rem 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.pixel-dialog__title {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0 0 0.75rem;
+  color: #f8fafc;
+  font-family: var(--font-display);
+  font-size: clamp(0.75rem, 2.2vw, 0.9375rem);
+  line-height: 1.45;
+}
+
+.pixel-dialog__icon {
+  flex: none;
+}
+
+.pixel-dialog__warning {
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.pixel-dialog__telemetry {
+  margin: 0;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--border-box);
+  background: rgba(5, 7, 10, 0.72);
+  font-size: 0.75rem;
+}
+
+.pixel-dialog__row {
+  display: grid;
+  grid-template-columns: 7.25rem minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+
+.pixel-dialog__row + .pixel-dialog__row {
+  border-top: 1px solid var(--border-divider);
+}
+
+.pixel-dialog__row dt {
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.pixel-dialog__row dd {
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.pixel-dialog__url {
+  color: var(--link);
+}
+
+.pixel-dialog__footer {
+  flex: none;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(9, 13, 20, 0.94);
+}
+
+.pixel-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.625rem;
+}
+
+.pixel-dialog__confirm {
+  text-decoration: none;
 }
