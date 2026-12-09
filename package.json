@@ -17,17 +17,17 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
-    "@astrojs/sitemap": "^3.7.5",
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource/jetbrains-mono": "^5.0.0",
     "@fontsource/press-start-2p": "^5.0.0",
-    "astro": "^7.4.12",
+    "astro": "^7.4.14",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@biomejs/biome": "^2.6.7",
-    "@types/react": "^19.3.0",
+    "@biomejs/biome": "^2.6.10",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "typescript": "^5.9.3"
   }
